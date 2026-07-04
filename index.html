@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Safari Tours</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* 🌿 COLOR THEME */
+:root{
+--green:#2f6b3c;
+--darkgreen:#1f4d2b;
+--gold:#c9a227;
+--beige:#f5f0e6;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:var(--beige);
+color:#2b2b2b;
+}
+
+/* HERO */
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px;
+background:linear-gradient(90deg,var(--green),var(--gold),var(--darkgreen));
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+.logo{
+font-size:20px;
+font-weight:bold;
+}
+
+/* MENU */
+.menu-btn{
+font-size:26px;
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+}
+.menu{
+position:absolute;
+right:20px;
+top:60px;
+background:white;
+display:none;
+flex-direction:column;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+.menu a{
+padding:12px;
+text-decoration:none;
+color:var(--green);
+border-bottom:1px solid #eee;
+}
+.menu a:hover{
+background:var(--beige);
+}
+
+/* SLIDER */
+.slider{
+height:380px;
+position:relative;
+overflow:hidden;
+}
+.slider img{
+width:100%;
+height:100%;
+object-fit:cover;
+position:absolute;
+opacity:0;
+transition:1s;
+}
+.slider img.active{opacity:1}
+
+.caption{
+position:absolute;
+bottom:20px;
+left:20px;
+background:rgba(0,0,0,0.5);
+color:white;
+padding:10px;
+border-radius:8px;
+}
+
+/* SECTIONS */
+.section{
+padding:40px;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+.card{
+flex:1;
+min-width:200px;
+background:white;
+padding:20px;
+border-radius:10px;
+border-left:5px solid var(--gold);
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* COUNTERS */
+.counts{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+.count{
+flex:1;
+background:white;
+padding:20px;
+text-align:center;
+border-radius:10px;
+font-size:22px;
+font-weight:bold;
+border-top:4px solid var(--green);
+}
+
+/* FORM */
+form{
+display:flex;
+flex-direction:column;
+gap:10px;
+max-width:400px;
+}
+input{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+button{
+padding:10px;
+background:var(--green);
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+button:hover{
+background:var(--darkgreen);
+}
+
+/* REVIEWS */
+.review{
+background:white;
+padding:15px;
+margin-top:10px;
+border-left:4px solid var(--gold);
+border-radius:8px;
+}
+
+/* ARTICLES */
+.article-slider{
+display:flex;
+overflow-x:auto;
+gap:15px;
+scroll-snap-type:x mandatory;
+}
+.article{
+min-width:300px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+scroll-snap-align:center;
+}
+.article img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+.article-content{
+padding:15px;
+}
+.read-more{
+background:var(--gold);
+color:black;
+}
+
+/* FOOTER */
+footer{
+background:var(--darkgreen);
+color:white;
+padding:30px;
+}
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.social a{
+color:var(--gold);
+margin-right:10px;
+font-size:22px;
+}
+.pay i{
+font-size:28px;
+margin-right:10px;
+color:var(--gold);
+}
+
+.small{
+font-size:13px;
+color:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+<div class="logo">Luxury Safari Tours</div>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="menu" id="menu">
+<a href="#book">Booking</a>
+<a href="#rev">Reviews</a>
+<a href="#articles">Stories</a>
+</div>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+<img class="active" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada">
+<div class="caption">Explore Africa Luxury Safaris</div>
+</div>
+
+<!-- BOOKING -->
+<section id="book" class="section">
+<h2>Booking</h2>
+<form id="bookingForm">
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input id="destination" placeholder="Destination">
+<button type="submit">Book Now</button>
+</form>
+</section>
+
+<!-- REVIEWS -->
+<section id="rev" class="section">
+<h2>Reviews</h2>
+<div id="reviews"></div>
+<form onsubmit="addReview(event)">
+<input id="reviewInput" placeholder="Write review">
+<button>Submit</button>
+</form>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles" class="section">
+<h2>Safari Stories</h2>
+
+<div class="article-slider">
+
+<div class="article">
+<img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429">
+<div class="article-content">
+<h3>Uganda</h3>
+<p>Gorilla trekking experience...</p>
+<button class="read-more" onclick="toggleRead(this)">Read More</button>
+</div>
+</div>
+
+<div class="article">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+<div class="article-content">
+<h3>Kenya</h3>
+<p>Masai Mara wildlife safari...</p>
+<button class="read-more" onclick="toggleRead(this)">Read More</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+
+<div class="pay">
+<h3>Payments</h3>
+<i class="fab fa-cc-visa"></i>
+<i class="fab fa-cc-mastercard"></i>
+<i class="fab fa-paypal"></i>
+<i class="fas fa-mobile-alt"></i>
+</div>
+
+<div class="social">
+<h3>Social</h3>
+<a href="https://facebook.com"><i class="fab fa-facebook"></i></a>
+<a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+<a href="https://tiktok.com"><i class="fab fa-tiktok"></i></a>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>+256 770 462 422</p>
+<p>info@safari.com</p>
+</div>
+
+</div>
+
+<p class="small">© 2026 Luxury Safari Tours</p>
+</footer>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey:"YOUR_KEY",
+authDomain:"YOUR_DOMAIN",
+projectId:"YOUR_ID",
+storageBucket:"YOUR_BUCKET",
+messagingSenderId:"YOUR_SENDER",
+appId:"YOUR_APP"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+emailjs.init("YOUR_EMAILJS_KEY");
+
+/* REVIEWS */
+window.addReview=async function(e){
+e.preventDefault();
+let text=document.getElementById("reviewInput").value;
+await addDoc(collection(db,"reviews"),{text});
+}
+
+onSnapshot(collection(db,"reviews"),snap=>{
+let html="";
+snap.forEach(d=>{
+html+=`<div class="review">${d.data().text}</div>`;
+});
+document.getElementById("reviews").innerHTML=html;
+});
+</script>
+
+<script>
+
+/* MENU */
+function toggleMenu(){
+let m=document.getElementById("menu");
+m.style.display=m.style.display==="flex"?"none":"flex";
+}
+
+/* SLIDER */
+let i=0;
+setInterval(()=>{
+let imgs=document.querySelectorAll(".slider img");
+imgs.forEach(img=>img.classList.remove("active"));
+imgs[i].classList.add("active");
+i=(i+1)%imgs.length;
+},4000);
+
+/* READ MORE */
+function toggleRead(btn){
+btn.previousElementSibling.innerText="Full safari experience includes wildlife, culture, and adventure across Africa.";
+}
+</script>
+
+</body>
+</html>
